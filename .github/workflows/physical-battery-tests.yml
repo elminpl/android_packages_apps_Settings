@@ -19,6 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
@@ -31,7 +32,7 @@ jobs:
           python3 tests/host/physicalbattery/test_physical_battery.py
 
       - name: Check whitespace
-        run: git show --format= --check HEAD
+        run: git diff --check HEAD^ HEAD
 
   translation-audit:
     name: Polish and English translation audit
@@ -43,6 +44,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Audit translations
         run: |
