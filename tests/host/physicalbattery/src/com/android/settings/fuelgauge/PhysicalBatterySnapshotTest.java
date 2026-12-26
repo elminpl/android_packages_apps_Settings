@@ -157,6 +157,24 @@ public final class PhysicalBatterySnapshotTest {
 
         check("Snapshot list immutable", immutable);
 
-        System.out.println("===== PASSED: " + passed + "/23 =====");
+        final var timed = fixture();
+        PhysicalBatterySnapshot.PropertyReader reader =
+                key -> timed.getOrDefault(key, "");
+        check("Missing timestamp rejected",
+                PhysicalBatterySnapshot.readFresh(reader, 100) == null);
+        timed.put(PREFIX + "timestamp", "100");
+        check("Fresh snapshot accepted",
+                PhysicalBatterySnapshot.readFresh(reader, 100) != null);
+        check("Age boundary accepted",
+                PhysicalBatterySnapshot.readFresh(reader, 280) != null);
+        check("Expired snapshot rejected",
+                PhysicalBatterySnapshot.readFresh(reader, 281) == null);
+        check("Future timestamp rejected",
+                PhysicalBatterySnapshot.readFresh(reader, 99) == null);
+        timed.put(PREFIX + "timestamp", "invalid");
+        check("Invalid timestamp rejected",
+                PhysicalBatterySnapshot.readFresh(reader, 100) == null);
+
+        System.out.println("===== PASSED: " + passed + "/29 =====");
     }
 }
