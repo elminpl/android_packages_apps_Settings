@@ -5,6 +5,7 @@
 package com.android.settings.fuelgauge;
 
 import android.os.SystemProperties;
+import android.os.SystemClock;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -17,6 +18,7 @@ final class PhysicalBatterySnapshot {
     private static final String PREFIX = "vendor.pc.battery.";
     private static final int MAX_PACKS = 32;
     private static final int MAX_ATTEMPTS = 3;
+    private static final long MAX_AGE_SECONDS = 180;
 
     interface PropertyReader {
         String get(String key);
@@ -63,16 +65,29 @@ final class PhysicalBatterySnapshot {
     }
 
     final long generation;
+    final Long timestamp;
     final List<Pack> packs;
 
-    private PhysicalBatterySnapshot(long generation, List<Pack> packs) {
+    private PhysicalBatterySnapshot(long generation, Long timestamp, List<Pack> packs) {
         this.generation = generation;
+        this.timestamp = timestamp;
         this.packs = Collections.unmodifiableList(
                 new ArrayList<>(packs));
     }
 
     static PhysicalBatterySnapshot read() {
-        return read(key -> SystemProperties.get(key, ""));
+        return readFresh(key -> SystemProperties.get(key, ""),
+                SystemClock.elapsedRealtime() / 1000L);
+    }
+
+    static PhysicalBatterySnapshot readFresh(PropertyReader reader, long nowSeconds) {
+        PhysicalBatterySnapshot snapshot = read(reader);
+        if (snapshot == null || snapshot.timestamp == null
+                || snapshot.timestamp > nowSeconds
+                || nowSeconds - snapshot.timestamp > MAX_AGE_SECONDS) {
+            return null;
+        }
+        return snapshot;
     }
 
     static PhysicalBatterySnapshot read(PropertyReader reader) {
@@ -105,10 +120,11 @@ final class PhysicalBatterySnapshot {
                 packs.add(pack);
             }
 
+            Long timestamp = nonNegative(reader.get(PREFIX + "timestamp"));
             Long after = positive(reader.get(PREFIX + "generation"));
 
             if (valid && before.equals(after)) {
-                return new PhysicalBatterySnapshot(before, packs);
+                return new PhysicalBatterySnapshot(before, timestamp, packs);
             }
         }
 
