@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="physical_batteries_title">Baterie fizyczne</string>
+    <string name="physical_batteries_summary">Wykryte baterie: %1$d</string>
+    <string name="physical_batteries_summary_health">Wykryte baterie: %1$d · Łączna kondycja: %2$s</string>
+    <string name="physical_battery_energy_now">Pozostała energia</string>
+    <string name="physical_battery_energy_full">Maksymalna pojemność energetyczna</string>
+    <string name="physical_battery_energy_design">Fabryczna pojemność energetyczna</string>
+    <string name="physical_battery_voltage">Napięcie</string>
+    <string name="physical_battery_current">Natężenie prądu</string>
+    <string name="physical_battery_power">Moc</string>
+    <string name="physical_battery_health">Kondycja baterii</string>
+    <string name="physical_battery_status_charging">Ładowanie</string>
+    <string name="physical_battery_status_discharging">Rozładowywanie</string>
+    <string name="physical_battery_status_full">W pełni naładowana</string>
+    <string name="physical_battery_status_not_charging">Brak ładowania</string>
+    <string name="physical_battery_status_unknown">Nieznany</string>
+    <string name="physical_battery_unavailable">Niedostępne</string>
+    <string name="physical_battery_total_energy_now">Łączna pozostała energia</string>
+    <string name="physical_battery_total_energy_full">Łączna maksymalna pojemność</string>
+    <string name="physical_battery_total_energy_design">Łączna pojemność fabryczna</string>
+    <string name="physical_battery_total_health">Łączna kondycja baterii</string>
+    <string name="physical_battery_total_charging_power">Łączna moc ładowania netto</string>
+    <string name="physical_battery_total_discharging_power">Łączna moc rozładowania netto</string>
+    <string name="physical_battery_total_power">Łączna moc netto baterii</string>
+    <string name="physical_battery_format_wh">%1$s Wh</string>
+    <string name="physical_battery_format_estimated_wh">Około %1$s Wh</string>
+    <string name="physical_battery_format_w">%1$s W</string>
+    <string name="physical_battery_format_v">%1$s V</string>
+    <string name="physical_battery_format_a">%1$s A</string>
+    <string name="physical_battery_summary_status_power">%1$s · %2$s</string>
+</resources>

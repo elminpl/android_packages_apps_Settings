@@ -26,6 +26,7 @@ import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings.Global;
 
 import androidx.annotation.NonNull;
@@ -42,6 +43,7 @@ import com.android.settings.fuelgauge.BatteryHeaderTextPreferenceController;
 import com.android.settings.fuelgauge.BatteryInfo;
 import com.android.settings.fuelgauge.BatterySettingsFeatureProvider;
 import com.android.settings.fuelgauge.BatteryUtils;
+import com.android.settings.fuelgauge.PhysicalBatteryPreferenceController;
 import com.android.settings.fuelgauge.PowerUsageFeatureProvider;
 import com.android.settings.fuelgauge.batterytip.BatteryTipLoader;
 import com.android.settings.fuelgauge.batterytip.BatteryTipPreferenceController;
@@ -117,6 +119,33 @@ public class PowerUsageSummary extends PowerUsageBase
         mBatteryTipPreferenceController.setBatteryTipListener(this::onBatteryTipHandled);
     }
 
+    private static final long PHYSICAL_BATTERY_REFRESH_MS = 5000L;
+
+    private PhysicalBatteryPreferenceController mPhysicalBatteryController;
+
+    private final Handler mPhysicalBatteryHandler =
+            new Handler(Looper.getMainLooper());
+
+    private final Runnable mPhysicalBatteryRefresh = new Runnable() {
+        @Override
+        public void run() {
+            if (mPhysicalBatteryController != null) {
+                mPhysicalBatteryController.refresh(getPreferenceScreen());
+            }
+            mPhysicalBatteryHandler.postDelayed(
+                    this, PHYSICAL_BATTERY_REFRESH_MS);
+        }
+    };
+
+    @Override
+    public void onDestroyView() {
+        mPhysicalBatteryHandler.removeCallbacks(mPhysicalBatteryRefresh);
+        if (mPhysicalBatteryController != null) {
+            mPhysicalBatteryController.detach();
+        }
+        super.onDestroyView();
+    }
+
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
@@ -124,6 +153,9 @@ public class PowerUsageSummary extends PowerUsageBase
 
         initFeatureProvider();
         initPreference();
+
+        mPhysicalBatteryController =
+                new PhysicalBatteryPreferenceController(getPrefContext());
 
         mBatteryUtils = BatteryUtils.getInstance(getContext());
 
@@ -140,6 +172,8 @@ public class PowerUsageSummary extends PowerUsageBase
     @Override
     public void onResume() {
         super.onResume();
+        mPhysicalBatteryHandler.removeCallbacks(mPhysicalBatteryRefresh);
+        mPhysicalBatteryRefresh.run();
         getContentResolver()
                 .registerContentObserver(
                         Global.getUriFor(Global.BATTERY_ESTIMATES_LAST_UPDATE_TIME),
@@ -159,6 +193,7 @@ public class PowerUsageSummary extends PowerUsageBase
 
     @Override
     public void onPause() {
+        mPhysicalBatteryHandler.removeCallbacks(mPhysicalBatteryRefresh);
         getContentResolver().unregisterContentObserver(mSettingsObserver);
         super.onPause();
     }

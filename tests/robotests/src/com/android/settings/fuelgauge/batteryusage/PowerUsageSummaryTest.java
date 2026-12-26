@@ -36,6 +36,7 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
 import android.provider.Settings;
 
 import androidx.fragment.app.FragmentActivity;
@@ -306,6 +307,47 @@ public class PowerUsageSummaryTest {
         mFragment.restartBatteryInfoLoader();
 
         assertThat(ShadowBatteryInfo.isInvokeGetBatteryInfo()).isTrue();
+    }
+
+    private Handler physicalBatteryHandler() {
+        return ReflectionHelpers.getField(
+                mFragment, "mPhysicalBatteryHandler");
+    }
+
+    private Runnable physicalBatteryRefresh() {
+        return ReflectionHelpers.getField(
+                mFragment, "mPhysicalBatteryRefresh");
+    }
+
+    @Test
+    public void onResume_schedulesPhysicalBatteryRefresh() {
+        mFragment.onResume();
+
+        assertThat(physicalBatteryHandler().hasCallbacks(
+                physicalBatteryRefresh())).isTrue();
+
+        mFragment.onPause();
+    }
+
+    @Test
+    public void onPause_cancelsPhysicalBatteryRefresh() {
+        mFragment.onResume();
+        mFragment.onPause();
+
+        assertThat(physicalBatteryHandler().hasCallbacks(
+                physicalBatteryRefresh())).isFalse();
+    }
+
+    @Test
+    public void resumeAfterPause_restartsPhysicalBatteryRefresh() {
+        mFragment.onResume();
+        mFragment.onPause();
+        mFragment.onResume();
+
+        assertThat(physicalBatteryHandler().hasCallbacks(
+                physicalBatteryRefresh())).isTrue();
+
+        mFragment.onPause();
     }
 
     private static class TestFragment extends PowerUsageSummary {

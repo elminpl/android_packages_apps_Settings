@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="physical_batteries_title">Physical batteries</string>
+    <string name="physical_batteries_summary">Detected batteries: %1$d</string>
+    <string name="physical_batteries_summary_health">Detected batteries: %1$d · Combined health: %2$s</string>
+    <string name="physical_battery_energy_now">Remaining energy</string>
+    <string name="physical_battery_energy_full">Maximum energy capacity</string>
+    <string name="physical_battery_energy_design">Design energy capacity</string>
+    <string name="physical_battery_voltage">Voltage</string>
+    <string name="physical_battery_current">Current</string>
+    <string name="physical_battery_power">Power</string>
+    <string name="physical_battery_health">Battery health</string>
+    <string name="physical_battery_status_charging">Charging</string>
+    <string name="physical_battery_status_discharging">Discharging</string>
+    <string name="physical_battery_status_full">Fully charged</string>
+    <string name="physical_battery_status_not_charging">Not charging</string>
+    <string name="physical_battery_status_unknown">Unknown</string>
+    <string name="physical_battery_unavailable">Unavailable</string>
+    <string name="physical_battery_total_energy_now">Total remaining energy</string>
+    <string name="physical_battery_total_energy_full">Total maximum energy capacity</string>
+    <string name="physical_battery_total_energy_design">Total design energy capacity</string>
+    <string name="physical_battery_total_health">Combined battery health</string>
+    <string name="physical_battery_total_charging_power">Total net charging power</string>
+    <string name="physical_battery_total_discharging_power">Total net discharge power</string>
+    <string name="physical_battery_total_power">Total net battery power</string>
+    <string name="physical_battery_format_wh">%1$s Wh</string>
+    <string name="physical_battery_format_estimated_wh">Approximately %1$s Wh</string>
+    <string name="physical_battery_format_w">%1$s W</string>
+    <string name="physical_battery_format_v">%1$s V</string>
+    <string name="physical_battery_format_a">%1$s A</string>
+    <string name="physical_battery_summary_status_power">%1$s · %2$s</string>
+</resources>

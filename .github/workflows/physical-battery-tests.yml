@@ -1,0 +1,49 @@
+name: Physical battery tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java-tests:
+    name: Physical battery Java tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Run host tests
+        run: |
+          python3 tests/host/physicalbattery/test_physical_battery.py
+
+      - name: Check whitespace
+        run: git show --format= --check HEAD
+
+  translation-audit:
+    name: Polish and English translation audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Audit translations
+        run: |
+          python3 tests/host/physicalbattery/audit_translations.py
